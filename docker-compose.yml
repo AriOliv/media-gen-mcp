@@ -1,0 +1,15 @@
+services:
+  media-gen-mcp:
+    build: .
+    container_name: media-gen-mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MEDIA_DIR: /data/media
+    ports:
+      - "127.0.0.1:8156:8000"
+    volumes:
+      - media-data:/data/media
+
+volumes:
+  media-data:
